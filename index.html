@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang = "ja">
+<head>
+    <meta charset="utf-8" />
+</head>
+<title>爽快シューティングゲーム！！！ - jsで作ったシューティングゲーム</title>
+<meta name="description" content="JavaScriptで自作した本格シューティングゲームです。宇宙を舞台に敵を倒してハイスコアを目指そう！">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta name="keywords" content="ゲーム,シューティング,自作ゲーム,JavaScript">
+
+    <style>
+        body { margin: 0;
+        padding: 0;
+        background-color: #000;
+        /* 画面をスクロールさせない */
+        overflow: hidden;
+        /* 上下左右の中央に配置するための設定 */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;}
+        canvas { /* 縦か横、どちらか短い方に合わせて最大サイズにする */
+        max-width: 100%;
+        max-height: 100%;
+        /* 縦横比（アスペクト比）を1:1に固定する */
+        aspect-ratio: 1 / 1;
+        
+        /* 【重要】ドット絵をクッキリさせる（ぼやけ防止） */
+        image-rendering: pixelated; 
+        image-rendering: crisp-edges;
+        
+        /* 見た目の枠線（お好みで） */
+        border: 2px solid #333;}
+
+         /* --- 仮想コントローラーのCSS --- */
+        #controller {
+            position: fixed;
+            bottom: 20px; /* 画面の下から20px */
+            left: 0; width: 100%; height: 120px;
+            display: flex; justify-content: space-between; /* 左右に分ける */
+            pointer-events: none; /* コントローラー自体はタップ透過 */
+        }
+
+        /* 移動ボタンエリア（左下） */
+        #move-area {
+            display: flex; gap: 5px; margin-left: 20px;
+            pointer-events: auto; /* ボタンはタップ可能 */
+        }
+        /* 攻撃ボタンエリア（右下） */
+        #action-area {
+            margin-right: 20px;
+            pointer-events: auto;
+        }
+
+        /* ボタン共通の見た目 */
+        .btn {
+            width: 60px; height: 60px;
+            background: rgba(255, 255, 255, 0.3); /* 半透明の白 */
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 50%; /* 丸くする */
+            color: white; font-weight: bold;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px;
+            touch-action: none; /* ブラウザの挙動を無効化 */
+        }
+        /* タップされた時の色 */
+        .btn:active {
+            background: rgba(255, 255, 255, 0.6);
+
+            /* ボタンがキャンバスに被らないように調整（PCで見るとき用） */
+    #controller {
+        /* 前回の設定... */
+        z-index: 10; /* ゲーム画面より手前に */
+    }
+        }   
+    </style>
+<body>
+    <canvas id = "can"> </canvas>
+    <div id="controller">
+        <div id="move-area">
+            <div id="btn-up"    class="btn" style="grid-area: up;">↑</div>
+            <div id="btn-left"  class="btn" style="grid-area: left;">←</div>
+            <div id="btn-right" class="btn" style="grid-area: right;">→</div>
+            <div id="btn-down"  class="btn" style="grid-area: down;">↓</div>
+        </div>
+        <div id="action-area">
+            <div id="btn-shot" class="btn">弾</div>
+        </div>
+    </div>
+
+    <script src = "misc.js">
+    </script>
+    <script src = "jiki.js">
+    </script>
+    <script src = "teki.js">
+    </script>
+    <script src = "data.js">
+    </script>
+    <script src = "main.js">
+    </script>
+</body>
+</html>
